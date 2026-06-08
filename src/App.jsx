@@ -18,7 +18,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <Hero1/>
+        {/* <Hero1/> */}
         <TrustedBy />
         <WhyANM />
         <Products />
