@@ -1,6 +1,7 @@
 import './styles/global.css';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Hero1 from './components/Hero1';
 import TrustedBy from './components/TrustedBy';
 import WhyANM from './components/WhyANM';
 import Products from './components/Products';
@@ -17,6 +18,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <Hero1/>
         <TrustedBy />
         <WhyANM />
         <Products />

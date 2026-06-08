@@ -3,49 +3,47 @@
   height: 100vh;
   min-height: 680px;
   display: flex;
-  align-items: center;
+  align-items: stretch; /* Changed from center to allow interior padding distribution */
   overflow: hidden;
-  background: var(--navy);
-  /* CRITICAL: Grants the viewport base perspective so 3D depth can render */
-  perspective: 1200px; 
+  background: var(--navy, #0b111e);
 }
 
-/* Changed class to match the primary parent tilt container wrapping everything */
-.hero__tilt-wrapper {
+/* Swiper Outer Window Layout */
+.hero__swiper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.hero__slide {
   position: relative;
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d; /* CRITICAL: Permits children to utilize Z-depth space */
-  cursor: default;
+  overflow: hidden;
+  background-color: #0b111e;
 }
 
-/* Deepest background layer container */
-.hero__bg-video {
+/* Background Image Surface */
+.hero__bg-image {
   position: absolute;
-  /* Extra bleed so edge clipping is masked entirely when the card pivots */
-  inset: -6%; 
+  inset: 0;
+  background-size: cover;
+  background-position: center;
   z-index: 0;
-  transform-style: preserve-3d;
 }
 
-.hero__bg-video video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.38;
-}
-
+/* Linear protective gradients mapping image_ce1d8e.png aesthetics */
 .hero__overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     105deg,
-    rgba(31, 50, 90, 0.94) 0%,
-    rgba(31, 50, 90, 0.72) 55%,
-    rgba(31, 50, 90, 0.50) 100%
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(15, 23, 42, 0.8) 55%,
+    rgba(15, 23, 42, 0.55) 100%
   );
   z-index: 1;
 }
@@ -54,26 +52,26 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
   background-size: 60px 60px;
   z-index: 2;
 }
 
-/* Mouse glow — sits slightly in front of background plane */
+/* Mouse glow tracking spotlight */
 .hero__mouse-glow {
   position: absolute;
-  width: 480px;
-  height: 480px;
+  width: 550px;
+  height: 550px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(241, 101, 26, 0.13) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(241, 101, 26, 0.12) 0%, transparent 70%);
   pointer-events: none;
   z-index: 5;
   transform: translate(-50%, -50%);
   transition: opacity 0.4s ease;
 }
 
-/* Structural Layout Layer */
+/* Structural Layout Content Alignment Layer */
 .hero__container {
   position: relative;
   z-index: 10;
@@ -81,20 +79,20 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 40px;
-  padding-top: 72px;
+  
+  /* FIX: Pushes content down safely below a standard 80px-100px fixed navbar */
+  padding-top: 120px; 
+  padding-bottom: 40px;
+
   display: grid;
   grid-template-columns: 1fr 320px;
   gap: 60px;
-  align-items: center;
-  transform-style: preserve-3d; /* Feeds perspective downward to columns */
-  pointer-events: none; /* Keeps structural boxes from getting caught on the interactive background */
+  align-items: center; /* Keeps interior text elements aligned with right statistics */
 }
 
-/* Left Content Column */
+/* Left Content Typography Settings (Matched to image_ce1d8e.png) */
 .hero__content {
   color: white;
-  transform-style: preserve-3d;
-  pointer-events: auto; /* Restores interactive properties for text links and buttons */
 }
 
 .hero__enterprise-label {
@@ -102,44 +100,51 @@
   align-items: center;
   gap: 10px;
   font-family: 'Barlow', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange, #f1651a);
   margin-bottom: 24px;
 }
+
 .hero__enterprise-label::before {
   content: '';
   display: block;
   width: 32px;
   height: 2px;
-  background: var(--orange);
+  background: var(--orange, #f1651a);
 }
 
 .hero__heading {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(52px, 7vw, 88px);
+  font-family: 'Arial Black', sans-serif;
+  
+  /* REDUCED SIZE: Lowered the clamp floor, scale step, and ceiling bounds */
+  /* Was: clamp(48px, 6.5vw, 82px) */
+  font-size: clamp(36px, 4.8vw, 64px); 
+  
   font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+  line-height: 1.1; /* Maintains breathability around descenders and ascenders */
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: white;
-  margin-bottom: 24px;
-}
-.hero__heading span {
-  color: var(--orange);
-  display: block;
+  margin-bottom: 20px; /* Snugger margin alignment */
 }
 
+/* Optional fine-tuning for your subheading to keep visual hierarchy tight */
 .hero__subheading {
-  font-family: 'Barlow', sans-serif;
-  font-size: 17px;
-  font-weight: 300;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
-  max-width: 440px;
-  margin-bottom: 40px;
+  font-family: 'Calibri', sans-serif;
+  font-size: clamp(15px, 1.2vw, 17px); /* Shifts gracefully from mobile to desktop sizes */
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 460px;
+  margin-bottom: 36px;
+}
+
+.hero__heading span {
+  color: var(--orange, #f1651a);
+  display: block;
 }
 
 .hero__actions {
@@ -151,7 +156,7 @@
 .hero__divider {
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--orange), transparent);
+  background: linear-gradient(90deg, var(--orange, #f1651a), transparent);
   margin: 40px 0;
 }
 
@@ -160,34 +165,34 @@
   gap: 32px;
   flex-wrap: wrap;
 }
+
 .hero__trust-item {
-  font-family: 'Barlow', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-family: 'Calibri', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.5);
   display: flex;
   align-items: center;
   gap: 8px;
 }
+
 .hero__trust-item::before {
   content: '';
   width: 6px;
   height: 6px;
-  background: var(--orange);
+  background: var(--orange, #f1651a);
   border-radius: 50%;
   flex-shrink: 0;
 }
 
-/* Right Content Column */
+/* RIGHT: Statistics Layout Configuration */
 .hero__right {
   display: flex;
   flex-direction: column;
   gap: 20px;
   align-items: flex-end;
-  transform-style: preserve-3d;
-  pointer-events: auto; /* Restores hover state availability for stat boxes */
 }
 
 .hero__stat-cards {
@@ -195,84 +200,101 @@
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  transform-style: preserve-3d;
 }
 
 .hero__stat-card {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
   padding: 22px 24px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   position: relative;
   overflow: hidden;
-  transition: var(--transition);
-  /* Ensures inner visual highlights interact gracefully over shifted axis spaces */
-  transform-style: preserve-3d; 
+  transition: all 0.3s ease;
 }
+
 .hero__stat-card::after {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 2px;
-  background: var(--orange);
+  background: var(--orange, #f1651a);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
 }
+
 .hero__stat-card:hover {
-  background: rgba(255, 255, 255, 0.10);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
 }
-.hero__stat-card:hover::after { transform: scaleX(1); }
+
+.hero__stat-card:hover::after { 
+  transform: scaleX(1); 
+}
 
 .hero__stat-value {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 38px;
-  font-weight: 800;
+  font-family: 'Arial Black', sans-serif;
+  font-size: 34px;
+  font-weight: 900;
   color: white;
   line-height: 1;
   margin-bottom: 4px;
 }
+
 .hero__stat-label {
-  font-family: 'Barlow', sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-family: 'Calibri', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
   text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: rgba(255, 255, 255, 0.5);
 }
 
+/* Scroll Hint Mechanics */
 .hero__scroll-hint {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   color: rgba(255,255,255,0.3);
-  font-family: 'Barlow', sans-serif;
-  font-size: 10px;
+  font-family: 'Calibri', sans-serif;
+  font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   margin-top: 8px;
 }
+
 .hero__scroll-line {
   width: 1px;
   height: 40px;
-  background: linear-gradient(to bottom, var(--orange), transparent);
+  background: linear-gradient(to bottom, var(--orange, #f1651a), transparent);
   animation: scrollPulse 1.8s ease-in-out infinite;
 }
+
+/* Overriding Swiper pagination dots to use the custom brand colors */
+.swiper-pagination-bullet {
+  background: #ffffff !important;
+  opacity: 0.4 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--orange, #f1651a) !important;
+  opacity: 1 !important;
+}
+
 @keyframes scrollPulse {
   0%, 100% { opacity: 0.4; transform: scaleY(1); }
   50% { opacity: 1; transform: scaleY(1.2); }
 }
 
-/* Media Breakpoints */
+/* Media Breakpoint Adjustments */
 @media (max-width: 1024px) {
   .hero__container {
     grid-template-columns: 1fr;
     gap: 48px;
-    padding-top: 100px;
+    padding-top: 60px;
   }
   .hero__right { align-items: stretch; }
   .hero__stat-cards { flex-direction: row; }
@@ -282,7 +304,7 @@
 
 @media (max-width: 600px) {
   .hero { min-height: 100svh; }
-  .hero__container { padding: 100px 20px 40px; }
-  .hero__heading { font-size: 48px; }
+  .hero__container { padding: 80px 20px 40px; }
+  .hero__heading { font-size: 38px; }
   .hero__stat-cards { flex-direction: column; }
 }
