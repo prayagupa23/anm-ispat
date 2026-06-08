@@ -1,0 +1,190 @@
+.cta {
+  /* Rich corporate steel background tone */
+  background-color: #1A3668; 
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Thick structural industrial stripe layout matrix from image_cf18b2.png */
+.cta__stripe-pattern {
+  position: absolute;
+  inset: -20%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 60px,
+    rgba(11, 22, 44, 0.18) 60px,
+    rgba(11, 22, 44, 0.18) 120px
+  );
+  z-index: 1;
+}
+
+/* Spherical ambient center highlight glow projection */
+.cta__spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center, 
+    rgba(42, 79, 147, 0.6) 0%, 
+    rgba(21, 41, 79, 0.95) 80%
+  );
+  z-index: 2;
+}
+
+.cta__line-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--blog-orange, #F1651A);
+  z-index: 3;
+}
+
+.cta__inner {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.cta__label {
+  font-family: 'Calibri', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blog-orange, #F1651A);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.cta__label::before,
+.cta__label::after {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: var(--blog-orange, #F1651A);
+}
+
+.cta__heading {
+  font-family: 'Arial Black', sans-serif; /* Clean industrial high weight heading */
+  font-size: clamp(38px, 5.5vw, 62px);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.cta__subheading {
+  font-family: 'Calibri', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+
+/* Action button configurations layout orientation wrapper */
+.cta__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cta__btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background-color: var(--blog-orange, #F1651A);
+  color: #FFFFFF;
+  font-family: 'Arial Black', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 15px rgba(241, 101, 26, 0.3);
+}
+
+.cta__btn-primary:hover {
+  background-color: #D65210;
+}
+
+.cta__btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 36px;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: 'Arial Black', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.cta__btn-outline:hover {
+  border-color: #FFFFFF;
+}
+
+.cta__bottom {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 72px;
+  flex-wrap: wrap;
+}
+
+.cta__feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Calibri', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.cta__feature-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--blog-orange, #F1651A);
+  flex-shrink: 0;
+}
+
+/* Mobile viewport adjustments layout boundaries */
+@media (max-width: 680px) {
+  .cta {
+    padding: 80px 0;
+  }
+  .cta__heading {
+    font-size: 32px;
+  }
+  .cta__subheading {
+    font-size: 16px;
+    margin-bottom: 36px;
+  }
+  .cta__bottom {
+    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 56px;
+  }
+}

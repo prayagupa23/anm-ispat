@@ -1,0 +1,288 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--navy);
+  /* CRITICAL: Grants the viewport base perspective so 3D depth can render */
+  perspective: 1200px; 
+}
+
+/* Changed class to match the primary parent tilt container wrapping everything */
+.hero__tilt-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d; /* CRITICAL: Permits children to utilize Z-depth space */
+  cursor: default;
+}
+
+/* Deepest background layer container */
+.hero__bg-video {
+  position: absolute;
+  /* Extra bleed so edge clipping is masked entirely when the card pivots */
+  inset: -6%; 
+  z-index: 0;
+  transform-style: preserve-3d;
+}
+
+.hero__bg-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(31, 50, 90, 0.94) 0%,
+    rgba(31, 50, 90, 0.72) 55%,
+    rgba(31, 50, 90, 0.50) 100%
+  );
+  z-index: 1;
+}
+
+.hero__grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 2;
+}
+
+/* Mouse glow — sits slightly in front of background plane */
+.hero__mouse-glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(241, 101, 26, 0.13) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease;
+}
+
+/* Structural Layout Layer */
+.hero__container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  padding-top: 72px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 60px;
+  align-items: center;
+  transform-style: preserve-3d; /* Feeds perspective downward to columns */
+  pointer-events: none; /* Keeps structural boxes from getting caught on the interactive background */
+}
+
+/* Left Content Column */
+.hero__content {
+  color: white;
+  transform-style: preserve-3d;
+  pointer-events: auto; /* Restores interactive properties for text links and buttons */
+}
+
+.hero__enterprise-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 24px;
+}
+.hero__enterprise-label::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.hero__heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 24px;
+}
+.hero__heading span {
+  color: var(--orange);
+  display: block;
+}
+
+.hero__subheading {
+  font-family: 'Barlow', sans-serif;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 440px;
+  margin-bottom: 40px;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero__divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+  margin: 40px 0;
+}
+
+.hero__trust-row {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero__trust-item {
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero__trust-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Right Content Column */
+.hero__right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-end;
+  transform-style: preserve-3d;
+  pointer-events: auto; /* Restores hover state availability for stat boxes */
+}
+
+.hero__stat-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.hero__stat-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  padding: 22px 24px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  /* Ensures inner visual highlights interact gracefully over shifted axis spaces */
+  transform-style: preserve-3d; 
+}
+.hero__stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.hero__stat-card:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.hero__stat-card:hover::after { transform: scaleX(1); }
+
+.hero__stat-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero__stat-label {
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.hero__scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.3);
+  font-family: 'Barlow', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--orange), transparent);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* Media Breakpoints */
+@media (max-width: 1024px) {
+  .hero__container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-top: 100px;
+  }
+  .hero__right { align-items: stretch; }
+  .hero__stat-cards { flex-direction: row; }
+  .hero__stat-card { flex: 1; }
+  .hero__scroll-hint { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero { min-height: 100svh; }
+  .hero__container { padding: 100px 20px 40px; }
+  .hero__heading { font-size: 48px; }
+  .hero__stat-cards { flex-direction: column; }
+}

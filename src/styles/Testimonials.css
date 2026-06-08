@@ -1,0 +1,243 @@
+.testimonials {
+  background-color: #F4F6F9;
+  padding: 120px 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.testimonials__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+}
+
+/* Header Flex Layout Positioning alignment */
+.testimonials__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+}
+
+.testimonials__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Calibri', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blog-orange, #F1651A);
+  margin-bottom: 16px;
+}
+
+.testimonials__label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--blog-orange, #F1651A);
+}
+
+.testimonials__title {
+  font-family: 'Arial Black', sans-serif; /* Explicit font application requirement */
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--blog-navy, #1F325A);
+  text-transform: uppercase;
+}
+
+.testimonials__title span {
+  color: var(--blog-steel, #2A437E);
+}
+
+/* Navigation System Control Buttons Layout */
+.testimonials__nav-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.testimonials__arrow {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  color: var(--blog-navy, #1F325A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.testimonials__arrow:not(.testimonials__arrow--disabled):hover {
+  background-color: var(--blog-navy, #1F325A);
+  color: #FFFFFF;
+  border-color: var(--blog-navy, #1F325A);
+  transform: scale(1.05);
+}
+
+.testimonials__arrow--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+/* Horizontal Track Viewport Layer */
+.testimonials__track-wrapper {
+  width: 100%;
+  overflow-x: scroll; /* Handles phone native velocity touch sweeps natively */
+  padding: 12px 4px 32px;
+  scrollbar-width: none; /* Disables scrollbar visual bars entirely */
+}
+
+.testimonials__track-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonials__track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+}
+
+/* Interactive Card Framework Setup */
+.testimonials__card {
+  width: 360px;
+  height: 430px;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(31, 50, 90, 0.06);
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+              box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+              border-color 0.3s ease;
+}
+
+.testimonials__card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.testimonials__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.testimonials__quote-icon {
+  font-family: 'Arial Black', sans-serif;
+  font-size: 54px;
+  line-height: 1;
+  color: rgba(241, 101, 26, 0.12); /* Subtle orange watermarking accent */
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.testimonials__quote {
+  font-family: 'Calibri', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3A455A;
+  font-weight: 400;
+  margin: 20px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Typography elements */
+.testimonials__author-name {
+  font-family: 'Calibri', sans-serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blog-navy, #1F325A);
+  margin-bottom: 2px;
+}
+
+.testimonials__author-role {
+  font-family: 'Calibri', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8A95A8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* --- HOVER EFFECTS & ANIMATIONS MATRIX --- */
+.testimonials__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  border: 2px solid var(--blog-orange, #F1651A);
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+.testimonials__card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: transparent;
+  box-shadow: 0 20px 40px rgba(31, 50, 90, 0.08);
+}
+
+.testimonials__card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.testimonials__card:hover .testimonials__quote-icon {
+  color: rgba(241, 101, 26, 0.25);
+  transform: rotate(-10deg) scale(1.1);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Phone and Medium Media Responsive Fallbacks */
+@media (max-width: 900px) {
+  .testimonials__title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 680px) {
+  .testimonials {
+    padding: 80px 0;
+  }
+  .testimonials__container {
+    padding: 0 20px;
+  }
+  .testimonials__header {
+    margin-bottom: 32px;
+  }
+  /* Hide standard hardware arrow keys on phones; prioritize system gesture swipes */
+  .testimonials__nav-controls {
+    display: none;
+  }
+  .testimonials__card {
+    width: 295px;
+    height: 400px;
+    padding: 32px 24px;
+  }
+  .testimonials__quote {
+    font-size: 15px;
+  }
+}

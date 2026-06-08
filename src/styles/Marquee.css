@@ -1,0 +1,125 @@
+.marquee-section {
+  background: var(--white);
+  padding: 48px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.marquee-section__header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.marquee-section__label {
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--body-gray);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.marquee-section__label::before,
+.marquee-section__label::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--border);
+}
+
+.marquee-section__count {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0;
+  position: relative;
+}
+
+.marquee-track::before,
+.marquee-track::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee-track::before {
+  left: 0;
+  background: linear-gradient(to right, white, transparent);
+}
+.marquee-track::after {
+  right: 0;
+  background: linear-gradient(to left, white, transparent);
+}
+
+.marquee-inner {
+  display: flex;
+  gap: 0;
+  animation: marqueeScroll 32s linear infinite;
+  flex-shrink: 0;
+}
+
+.marquee-inner:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-company {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 48px;
+  white-space: nowrap;
+  border-right: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.marquee-company:hover {
+  opacity: 0.8;
+}
+
+.marquee-company__icon {
+  width: 36px;
+  height: 36px;
+  background: var(--light-bg);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.marquee-company__name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--body-gray);
+  transition: color 0.2s ease;
+}
+
+.marquee-company:hover .marquee-company__name {
+  color: var(--navy);
+}
+
+.marquee-company__sector {
+  font-family: 'Barlow', sans-serif;
+  font-size: 11px;
+  color: rgba(107, 114, 128, 0.6);
+  letter-spacing: 0.04em;
+}
